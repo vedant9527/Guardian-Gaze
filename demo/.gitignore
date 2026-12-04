@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data-raw/
+training/out/
+training/.venv/
+__pycache__/
+.DS_Store
+.claude/

@@ -1,0 +1,503 @@
+{
+ "generatedAt": "2026-12-02",
+ "features": [
+  "L7_PROTO",
+  "FLOW_DURATION_MILLISECONDS",
+  "MIN_IP_PKT_LEN",
+  "SERVER_TCP_FLAGS",
+  "L4_SRC_PORT",
+  "MAX_IP_PKT_LEN",
+  "CLIENT_TCP_FLAGS",
+  "TCP_FLAGS",
+  "TCP_WIN_MAX_OUT",
+  "RETRANSMITTED_OUT_PKTS"
+ ],
+ "threshold": 0.5,
+ "percolation": {
+  "windowMs": 5000,
+  "z": 2.326,
+  "alpha": 0.2,
+  "alphaFired": 0.0
+ },
+ "xgboost": {
+  "n_estimators": 150,
+  "max_depth": 6,
+  "learning_rate": 0.1,
+  "tree_method": "hist",
+  "random_state": 42
+ },
+ "trainFlows": 3655454,
+ "testFlows": 12667369,
+ "heldOut": {
+  "all": {
+   "flows": 12667369,
+   "attacks": 1982749,
+   "accuracy": 0.9889260350748447,
+   "precision": 0.9882236223927653,
+   "recall": 0.9404579197871238,
+   "f1": 0.9637492886975657,
+   "falsePositiveRate": 0.0020797183240957562,
+   "confusion": {
+    "tp": 1864692,
+    "fp": 22221,
+    "fn": 118057,
+    "tn": 10662399
+   },
+   "rocAuc": 0.9869483140180287
+  },
+  "CSE-CIC-IDS2018": {
+   "flows": 11409565,
+   "attacks": 1900904,
+   "accuracy": 0.9877943637640874,
+   "precision": 0.9877970640960109,
+   "recall": 0.9383314465117649,
+   "f1": 0.9624290829076756,
+   "falsePositiveRate": 0.0023173609827924248,
+   "confusion": {
+    "tp": 1783678,
+    "fp": 22035,
+    "fn": 117226,
+    "tn": 9486626
+   },
+   "rocAuc": 0.9848834219817255
+  },
+  "UNSW-NB15": {
+   "flows": 1257804,
+   "attacks": 81845,
+   "accuracy": 0.9991914479521452,
+   "precision": 0.9977093596059113,
+   "recall": 0.9898466613721059,
+   "f1": 0.9937624582170567,
+   "falsePositiveRate": 0.00015816877969384988,
+   "confusion": {
+    "tp": 81014,
+    "fp": 186,
+    "fn": 831,
+    "tn": 1175773
+   },
+   "rocAuc": 0.9998479806837582
+  }
+ },
+ "perAttackRecall": {
+  "CSE-CIC-IDS2018|Bot": {
+   "flows": 163582,
+   "recall": 0.99696788155176
+  },
+  "CSE-CIC-IDS2018|Brute_Force_-Web": {
+   "flows": 1618,
+   "recall": 0.15636588380716934
+  },
+  "CSE-CIC-IDS2018|Brute_Force_-XSS": {
+   "flows": 480,
+   "recall": 0.022916666666666665
+  },
+  "CSE-CIC-IDS2018|DDOS_attack-HOIC": {
+   "flows": 1032311,
+   "recall": 0.9998798811598443
+  },
+  "CSE-CIC-IDS2018|DDOS_attack-LOIC-UDP": {
+   "flows": 1054,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|DDoS_attacks-LOIC-HTTP": {
+   "flows": 266430,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|DoS_attacks-GoldenEye": {
+   "flows": 26354,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|DoS_attacks-Hulk": {
+   "flows": 35009,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|DoS_attacks-SlowHTTPTest": {
+   "flows": 31670,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|DoS_attacks-Slowloris": {
+   "flows": 10730,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|FTP-BruteForce": {
+   "flows": 116040,
+   "recall": 1.0
+  },
+  "CSE-CIC-IDS2018|Infilteration": {
+   "flows": 159308,
+   "recall": 0.28202601250408016
+  },
+  "CSE-CIC-IDS2018|SQL_Injection": {
+   "flows": 440,
+   "recall": 0.10681818181818181
+  },
+  "CSE-CIC-IDS2018|SSH-Bruteforce": {
+   "flows": 55878,
+   "recall": 1.0
+  },
+  "UNSW-NB15|Analysis": {
+   "flows": 831,
+   "recall": 1.0
+  },
+  "UNSW-NB15|Backdoor": {
+   "flows": 4471,
+   "recall": 0.9944084097517334
+  },
+  "UNSW-NB15|DoS": {
+   "flows": 4085,
+   "recall": 0.9769889840881273
+  },
+  "UNSW-NB15|Exploits": {
+   "flows": 26651,
+   "recall": 0.9922704588946005
+  },
+  "UNSW-NB15|Fuzzers": {
+   "flows": 21681,
+   "recall": 0.9980628199806282
+  },
+  "UNSW-NB15|Generic": {
+   "flows": 11613,
+   "recall": 0.9851029019202617
+  },
+  "UNSW-NB15|Reconnaissance": {
+   "flows": 10844,
+   "recall": 0.9734415344891184
+  },
+  "UNSW-NB15|Shellcode": {
+   "flows": 1570,
+   "recall": 0.9980891719745223
+  },
+  "UNSW-NB15|Worms": {
+   "flows": 99,
+   "recall": 1.0
+  }
+ },
+ "ablationWithoutSrcPort": {
+  "CSE-CIC-IDS2018": {
+   "flows": 11409565,
+   "attacks": 1900904,
+   "accuracy": 0.9883151548722497,
+   "precision": 0.9887419185190961,
+   "recall": 0.9405751158396216,
+   "f1": 0.9640572575524944,
+   "falsePositiveRate": 0.0021409954566683994,
+   "confusion": {
+    "tp": 1787943,
+    "fp": 20358,
+    "fn": 112961,
+    "tn": 9488303
+   }
+  },
+  "UNSW-NB15": {
+   "flows": 1257804,
+   "attacks": 81845,
+   "accuracy": 0.9990221051928599,
+   "precision": 0.9956957510914346,
+   "recall": 0.9892479687213636,
+   "f1": 0.9924613875949988,
+   "falsePositiveRate": 0.00029762942415509385,
+   "confusion": {
+    "tp": 80965,
+    "fp": 350,
+    "fn": 880,
+    "tn": 1175609
+   }
+  }
+ },
+ "percolationTest": {
+  "CSE-CIC-IDS2018": {
+   "escalatedShare": 0.6842497501000258,
+   "attackFlowsEscalated": 0.9585018496462736,
+   "benignFlowsEscalated": 0.6294232174225162,
+   "modelOnly": {
+    "flows": 11409565,
+    "attacks": 1900904,
+    "accuracy": 0.9877943637640874,
+    "precision": 0.9877970640960109,
+    "recall": 0.9383314465117649,
+    "f1": 0.9624290829076756,
+    "falsePositiveRate": 0.0023173609827924248,
+    "confusion": {
+     "tp": 1783678,
+     "fp": 22035,
+     "fn": 117226,
+     "tn": 9486626
+    }
+   },
+   "withPercolation": {
+    "flows": 11409565,
+    "attacks": 1900904,
+    "accuracy": 0.9847172087629984,
+    "precision": 0.9904859251919292,
+    "recall": 0.9170789266580532,
+    "f1": 0.9523700001748191,
+    "falsePositiveRate": 0.0017610260792765668,
+    "confusion": {
+     "tp": 1743279,
+     "fp": 16745,
+     "fn": 157625,
+     "tn": 9491916
+    }
+   }
+  },
+  "UNSW-NB15": {
+   "escalatedShare": 0.8735311701982185,
+   "attackFlowsEscalated": 0.8595149367707251,
+   "benignFlowsEscalated": 0.8745066792294629,
+   "modelOnly": {
+    "flows": 1257804,
+    "attacks": 81845,
+    "accuracy": 0.9991914479521452,
+    "precision": 0.9977093596059113,
+    "recall": 0.9898466613721059,
+    "f1": 0.9937624582170567,
+    "falsePositiveRate": 0.00015816877969384988,
+    "confusion": {
+     "tp": 81014,
+     "fp": 186,
+     "fn": 831,
+     "tn": 1175773
+    }
+   },
+   "withPercolation": {
+    "flows": 1257804,
+    "attacks": 81845,
+    "accuracy": 0.9901216723750282,
+    "precision": 0.9978628187842451,
+    "recall": 0.8500091636630216,
+    "f1": 0.9180208890032528,
+    "falsePositiveRate": 0.00012670509771173995,
+    "confusion": {
+     "tp": 69569,
+     "fp": 149,
+     "fn": 12276,
+     "tn": 1175810
+    }
+   }
+  }
+ },
+ "percolationOriginal": {
+  "CSE-CIC-IDS2018": {
+   "escalatedShare": 0.3003272254463689,
+   "attackFlowsEscalated": 0.18074452997100326,
+   "benignFlowsEscalated": 0.32423334894366307,
+   "modelOnly": {
+    "flows": 11409565,
+    "attacks": 1900904,
+    "accuracy": 0.9877943637640874,
+    "precision": 0.9877970640960109,
+    "recall": 0.9383314465117649,
+    "f1": 0.9624290829076756,
+    "falsePositiveRate": 0.0023173609827924248,
+    "confusion": {
+     "tp": 1783678,
+     "fp": 22035,
+     "fn": 117226,
+     "tn": 9486626
+    }
+   },
+   "withPercolation": {
+    "flows": 11409565,
+    "attacks": 1900904,
+    "accuracy": 0.8588049588218306,
+    "precision": 0.9618278782009213,
+    "recall": 0.1588254851375977,
+    "f1": 0.27263163502946997,
+    "falsePositiveRate": 0.0012601143315552,
+    "confusion": {
+     "tp": 301912,
+     "fp": 11982,
+     "fn": 1598992,
+     "tn": 9496679
+    }
+   }
+  },
+  "UNSW-NB15": {
+   "escalatedShare": 0.2643146308963877,
+   "attackFlowsEscalated": 0.3067627833099151,
+   "benignFlowsEscalated": 0.2613603025275541,
+   "modelOnly": {
+    "flows": 1257804,
+    "attacks": 81845,
+    "accuracy": 0.9991914479521452,
+    "precision": 0.9977093596059113,
+    "recall": 0.9898466613721059,
+    "f1": 0.9937624582170567,
+    "falsePositiveRate": 0.00015816877969384988,
+    "confusion": {
+     "tp": 81014,
+     "fp": 186,
+     "fn": 831,
+     "tn": 1175773
+    }
+   },
+   "withPercolation": {
+    "flows": 1257804,
+    "attacks": 81845,
+    "accuracy": 0.9546034199287011,
+    "precision": 0.9978272240775762,
+    "recall": 0.30299957236239233,
+    "f1": 0.46484470186882604,
+    "falsePositiveRate": 4.5919968298214476e-05,
+    "confusion": {
+     "tp": 24799,
+     "fp": 54,
+     "fn": 57046,
+     "tn": 1175905
+    }
+   }
+  }
+ },
+ "percolationOriginalSettings": {
+  "windowMs": 5000,
+  "z": 1.645,
+  "alpha": 0.2,
+  "alphaFired": 0.2
+ },
+ "percolationTuningOnTrain": [
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 1.645,
+   "alpha_fired": 0.2,
+   "escalated": 0.3189390576015282,
+   "attack_escalated": 0.2250036998668048,
+   "benign_escalated": 0.3269650800659712
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 1.645,
+   "alpha_fired": 0.02,
+   "escalated": 0.563052896956672,
+   "attack_escalated": 0.3768018351339351,
+   "benign_escalated": 0.5789665554795593
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 1.645,
+   "alpha_fired": 0.0,
+   "escalated": 0.9161019623622624,
+   "attack_escalated": 0.9907414533076808,
+   "benign_escalated": 0.9097246168609628
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 2.326,
+   "alpha_fired": 0.2,
+   "escalated": 0.2046838119937451,
+   "attack_escalated": 0.1186961669379902,
+   "benign_escalated": 0.2120307661920887
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 2.326,
+   "alpha_fired": 0.02,
+   "escalated": 0.3610493067851539,
+   "attack_escalated": 0.2068432736421488,
+   "benign_escalated": 0.3742249747764719
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 2.326,
+   "alpha_fired": 0.0,
+   "escalated": 0.6787803016102882,
+   "attack_escalated": 0.9478807162942134,
+   "benign_escalated": 0.6557878307715282
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 3.09,
+   "alpha_fired": 0.2,
+   "escalated": 0.124839949156517,
+   "attack_escalated": 0.0735696314932662,
+   "benign_escalated": 0.1292205863441292
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 3.09,
+   "alpha_fired": 0.02,
+   "escalated": 0.1996941748890463,
+   "attack_escalated": 0.1254003255882788,
+   "benign_escalated": 0.2060419880856685
+  },
+  {
+   "dataset": "CSE-CIC-IDS2018",
+   "z": 3.09,
+   "alpha_fired": 0.0,
+   "escalated": 0.3692767152248878,
+   "attack_escalated": 0.9182433032410832,
+   "benign_escalated": 0.3223719258686864
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 1.645,
+   "alpha_fired": 0.2,
+   "escalated": 0.2642536759408055,
+   "attack_escalated": 0.3031294924250802,
+   "benign_escalated": 0.2625815823043095
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 1.645,
+   "alpha_fired": 0.02,
+   "escalated": 0.4808728865962457,
+   "attack_escalated": 0.5523609421652107,
+   "benign_escalated": 0.4777981030003643
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 1.645,
+   "alpha_fired": 0.0,
+   "escalated": 0.9702358694482396,
+   "attack_escalated": 0.986508901913082,
+   "benign_escalated": 0.9695359475818536
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 2.326,
+   "alpha_fired": 0.2,
+   "escalated": 0.1341378662488349,
+   "attack_escalated": 0.1759150724317151,
+   "benign_escalated": 0.1323409805001526
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 2.326,
+   "alpha_fired": 0.02,
+   "escalated": 0.2373815955799331,
+   "attack_escalated": 0.3349773305319031,
+   "benign_escalated": 0.2331838906281064
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 2.326,
+   "alpha_fired": 0.0,
+   "escalated": 0.937308815508904,
+   "attack_escalated": 0.9271259537764016,
+   "benign_escalated": 0.9377467921186332
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 3.09,
+   "alpha_fired": 0.2,
+   "escalated": 0.0677529563483739,
+   "attack_escalated": 0.1151387813778613,
+   "benign_escalated": 0.0657148374441968
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 3.09,
+   "alpha_fired": 0.02,
+   "escalated": 0.1106612771716825,
+   "attack_escalated": 0.2022337719783258,
+   "benign_escalated": 0.1067226387148878
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "z": 3.09,
+   "alpha_fired": 0.0,
+   "escalated": 0.859621105855786,
+   "attack_escalated": 0.8066791993807365,
+   "benign_escalated": 0.861898198221337
+  }
+ ]
+}

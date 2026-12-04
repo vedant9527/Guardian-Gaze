@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GuardianGaze: network intrusion detection in your browser</title>
+    <meta name="description" content="A live demo of GuardianGaze, a flow-based network intrusion detector. Real held-out network traffic is replayed in the browser: a spike filter picks which flows to inspect, a gradient-boosted classifier checks them, and the page shows the work saved and what slips past." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2322d3c5' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2322d3c5'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="5" class="dot" /></svg>
+          <span>GuardianGaze</span>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Mode">
+          <button role="tab" id="tab-demo" aria-selected="true" aria-controls="panel-demo"><span class="long">Watch the demo</span><span class="short">Demo</span></button>
+          <button role="tab" id="tab-try" aria-selected="false" aria-controls="panel-try" tabindex="-1"><span class="long">Try it yourself</span><span class="short">Try it</span></button>
+        </nav>
+        <a class="jump" href="#results">Results &amp; limits</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <p class="eyebrow">GuardianGaze · 2024 student project, rebuilt in 2026</p>
+        <h1>Catching network attacks while inspecting only the traffic that spikes</h1>
+        <p class="lede">
+          Real network traffic from time windows the model never trained on is replayed below. Every 5 seconds a cheap
+          spike filter<span class="more"> (a reworked version of the project's percolation idea)</span> picks which flows are worth checking, and
+          only those go to the machine-learning classifier. Watch what it catches, how much work it saves, and what slips past.
+        </p>
+        <p class="muted small">Runs entirely in your browser: no server, no API keys.</p>
+      </section>
+
+      <section id="panel-demo" class="wrap panel" role="tabpanel" aria-labelledby="tab-demo">
+        <div id="demo-player"></div>
+      </section>
+
+      <section id="panel-try" class="wrap panel" role="tabpanel" aria-labelledby="tab-try" hidden>
+        <div class="try-grid">
+          <article class="card">
+            <h2>1. Inject an attack</h2>
+            <p class="muted">90 seconds of held-out normal traffic. Pick an attack and its real held-out flows are mixed in from 0:30, or run the control with no attack.</p>
+            <div id="inject-buttons" class="chips"></div>
+            <div id="inject-player"></div>
+          </article>
+          <article class="card">
+            <h2>2. Score one flow</h2>
+            <p class="muted">Start from a real held-out flow, then change any of the 10 features the model uses.</p>
+            <label class="field">Start from
+              <select id="flow-preset"></select>
+            </label>
+            <div id="flow-fields" class="fields"></div>
+            <div id="flow-result" class="flow-result" aria-live="polite"></div>
+          </article>
+          <article class="card">
+            <h2>3. Upload NetFlow records</h2>
+            <p class="muted">
+              A CSV in the NetFlow v2/v3 format (the NF-* datasets from the University of Queensland), with these columns:
+              <code id="needed-cols"></code>. If it has a <code>Label</code> column you also get accuracy. The file stays in your browser.
+            </p>
+            <div class="upload-row">
+              <input id="csv-input" class="sr-only" type="file" accept=".csv,text/csv" />
+              <label class="button" for="csv-input">Choose CSV</label>
+              <a id="sample-link" class="button ghost" download>Download a sample (held-out flows)</a>
+              <button id="sample-run" class="button ghost" type="button">Run the sample</button>
+            </div>
+            <div id="csv-result" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="at-scale" class="wrap at-scale" aria-labelledby="at-scale-title">
+        <h2 id="at-scale-title">On the full held-out test set (12.7M flows)</h2>
+        <p class="muted">The same trade-off, measured on every held-out flow rather than one clip: how much classifier work the spike filter saves, and how many attack flows it lets slip past uninspected.</p>
+        <div id="at-scale-body" class="scale-grid"></div>
+      </section>
+
+      <section id="results" class="wrap results">
+        <h2>Measured results</h2>
+        <p class="muted" id="results-intro"></p>
+        <div id="results-body" class="results-grid"></div>
+
+        <h2>How it works</h2>
+        <ol class="how">
+          <li><strong>Flow records.</strong> Each row is one NetFlow record (a connection summary: ports, byte and packet counts, TCP flags, duration). The model uses the same 10 features the 2024 GuardianGaze notebooks picked.</li>
+          <li><strong>Spike filter (percolation).</strong> Every value of three features (application protocol, TCP flag combination, flow duration range) is a node. Every 5 seconds the filter counts the flows hitting each node. When a count goes above that node's normal level (mean + z × std, learned from normal training traffic and updated on quiet windows), the node fires and the flows on it are sent to the classifier. A node's normal level is frozen while it fires, so a node that keeps spiking keeps being passed on. The filter decides what gets inspected; it doesn't block anything.</li>
+          <li><strong>Classifier.</strong> An XGBoost model (150 trees, depth 6) runs here as plain TypeScript. A test checks that it gives the same probabilities as XGBoost to within 0.00001. Behind the scenes it also scores the skipped flows, which is how the page knows what slipped past.</li>
+          <li><strong>Held-out test.</strong> The test set is the start of every attack (2 minutes before it begins through its first 30%) plus the last 30% of every capture day. Training never sees those time blocks, or the minute on either side of them.</li>
+        </ol>
+
+        <h2>What it can't do</h2>
+        <ul id="limits" class="limits"></ul>
+
+        <h2>Then and now</h2>
+        <div id="then-now" class="then-now"></div>
+
+        <h2>Credits and licenses</h2>
+        <div id="credits" class="credits"></div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p>GuardianGaze was a 2024–25 B.E. Computer Engineering mini project (University of Mumbai) by Max Gonsalves, Vedant Chawardol, Saville D'silva and Ivan Dsouza. This page is a 2026 rebuild of its core idea by Vedant Chawardol. The demo code is MIT-licensed; data and model terms are in <a href="#credits">Credits</a>.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
