@@ -1,7 +1,5 @@
 /** Plain-language labels and the per-scenario verdict. Pure functions, unit-tested. */
 
-import { pct } from "./stats";
-
 const PRETTY_ATTACK: Record<string, string> = {
   "DDOS_attack-HOIC": "DDoS (HOIC)",
   "DDoS_attacks-LOIC-HTTP": "DDoS (LOIC, HTTP)",
@@ -60,6 +58,20 @@ export function nodeLabel(key: string): string {
   return key;
 }
 
+/**
+ * Whole-number percentage that never rounds up to 100% or down to 0%:
+ * 0.998 -> "99.8%", 0.0027 -> "0.3%", 0.42 -> "42%".
+ */
+export function share(x: number): string {
+  if (!Number.isFinite(x)) return "–";
+  if (x >= 1) return "100%";
+  if (x <= 0) return "0%";
+  const r = Math.round(x * 100);
+  if (r >= 100) return `${Math.min(99.9, Math.round(x * 1000) / 10).toFixed(1)}%`;
+  if (r <= 0) return `${Math.max(0.1, Math.round(x * 1000) / 10).toFixed(1)}%`;
+  return `${r}%`;
+}
+
 export interface VerdictInput {
   flows: number;
   attacks: number;
@@ -81,24 +93,24 @@ export interface Verdict {
 
 export function verdict(v: VerdictInput): Verdict {
   const saved = v.flows ? 1 - v.passed / v.flows : 0;
-  const savedTxt = `Saved ${pct(saved, 0)} of classifier calls`;
-  const detail = `The filter sent ${pct(v.flows ? v.passed / v.flows : 0, 0)} of ${v.flows.toLocaleString("en-US")} flows to the classifier` +
-    (v.attacks ? `, including ${pct(v.attacksPassed / v.attacks, 0)} of attack flows.` : ".");
+  const savedTxt = `Saved ${share(saved)} of classifier calls`;
+  const detail = `The filter sent ${share(v.flows ? v.passed / v.flows : 0)} of ${v.flows.toLocaleString("en-US")} flows to the classifier` +
+    (v.attacks ? `, including ${share(v.attacksPassed / v.attacks)} of attack flows.` : ".");
   if (v.attacks === 0) {
     const normal = v.flows.toLocaleString("en-US");
     return { headline: `${savedTxt}. ${v.falseAlarms} false alarm${v.falseAlarms === 1 ? "" : "s"} in ${normal} normal flows.`, detail };
   }
   const slipped = v.attacks - v.attacksPassed;
   if (v.attacksPassed > 0 && v.caught / v.attacksPassed < 0.5) {
-    return { headline: "The filter passed the attack, but the classifier missed it.", detail: `${detail} The classifier flagged ${pct(v.caught / v.attacksPassed, 0)} of them.` };
+    return { headline: "The filter passed the attack, but the classifier missed it.", detail: `${detail} The classifier flagged ${share(v.caught / v.attacksPassed)} of them.` };
   }
   if (slipped / v.attacks >= 0.005) {
     return {
-      headline: `${savedTxt}, but ${pct(slipped / v.attacks, 0)} of attack flows slipped past the filter.`,
-      detail: `${detail} Scoring every flow would have caught ${pct(v.caughtIfAll / v.attacks, 0)}.`,
+      headline: `${savedTxt}, but ${share(slipped / v.attacks)} of attack flows slipped past the filter.`,
+      detail: `${detail} Scoring every flow would have caught ${share(v.caughtIfAll / v.attacks)}.`,
     };
   }
-  const caughtTxt = pct(v.caught / v.attacks, 0);
+  const caughtTxt = share(v.caught / v.attacks);
   if (slipped > 0) {
     return { headline: `${savedTxt}. All but ${slipped} attack flow${slipped === 1 ? "" : "s"} were inspected; ${caughtTxt} were caught.`, detail };
   }

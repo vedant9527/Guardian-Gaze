@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attackName, nodeLabel, tcpFlagsName, verdict } from "../src/lib/labels";
+import { attackName, nodeLabel, share, tcpFlagsName, verdict } from "../src/lib/labels";
 
 describe("labels", () => {
   it("names percolation nodes in plain words", () => {
@@ -34,5 +34,21 @@ describe("verdict", () => {
   });
   it("does not call a tiny miss 0%", () => {
     expect(verdict({ ...base, attacks: 3000, attacksPassed: 2999, caught: 2990 }).headline).toMatch(/All but 1 attack flow were inspected/);
+  });
+});
+
+describe("share", () => {
+  it("never rounds a partial result to 100% or 0%", () => {
+    expect(share(0.998)).toBe("99.8%");
+    expect(share(0.9995)).toBe("99.9%");
+    expect(share(0.0027)).toBe("0.3%");
+    expect(share(0.42)).toBe("42%");
+    expect(share(1)).toBe("100%");
+    expect(share(0)).toBe("0%");
+  });
+  it("keeps verdicts consistent when a few attack flows slip past", () => {
+    const v = verdict({ flows: 7251, attacks: 3112, passed: 4400, attacksPassed: 3105, caught: 3105, falseAlarms: 1, caughtIfAll: 3112 });
+    expect(v.headline).toBe("Saved 39% of classifier calls. All but 7 attack flows were inspected; 99.8% were caught.");
+    expect(v.detail).toMatch(/including 99\.8% of attack flows/);
   });
 });
